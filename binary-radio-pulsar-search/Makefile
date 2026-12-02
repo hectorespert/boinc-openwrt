@@ -5,7 +5,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=binary-radio-pulsar-search
 PKG_VERSION:=20260414
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE:=brp-src-release.zip
 PKG_SOURCE_URL:=https://einsteinathome.org
