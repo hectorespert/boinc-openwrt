@@ -16,7 +16,8 @@ Target: OpenWrt **25.12**, packaged as APK (`.adb`), published to GitHub Pages a
 
 There is no local build system; builds only happen through the OpenWrt SDK. CI
 ([build-pr.yml](.github/workflows/build-pr.yml) on PRs, [build-and-publish.yml](.github/workflows/build-and-publish.yml)
-on `main`) runs `openwrt/gh-action-sdk` across an 8-architecture matrix with:
+on `main`) runs `openwrt/gh-action-sdk` across a 9-architecture matrix (4 aarch64, 3 armv7 hard-float, x86_64,
+riscv64) with:
 
 ```
 ARCH=<arch>-openwrt-25.12
@@ -33,8 +34,10 @@ Running `make` from the repository root does nothing useful: every package `Make
 `include $(TOPDIR)/rules.mk` and is only valid inside an SDK tree. Editing a Makefile therefore has no
 local verification step — review the source list and flags by hand; the PR build is the real check.
 
-The architecture matrix is duplicated in **both** workflows and again in the `index.html` heredoc and
-the README table — adding an architecture means editing all four places.
+The architecture matrix is duplicated in **both** workflows and again in the `index.html` heredoc (the
+supported-architectures list *and* the `apk add` examples) and the README table — adding an
+architecture means editing all of them. MIPS is deliberately absent: the OpenWrt MIPS targets are
+soft-float (24K**c**), and the double-precision science apps would never meet a deadline.
 
 ## Architecture of the feed
 
@@ -53,7 +56,7 @@ by hand or the link fails.
 
 `period-search` branches on `$(ARCH)` in `Build/Compile` because the SIMD source set differs:
 `aarch64` compiles the `*_asimd.cpp` files with `-DARM64`, `x86_64` compiles the SSE/AVX/FMA/AVX512
-variants, and every other architecture (mips, riscv) uses [FallbackCpuInfo.cpp](period-search/files/FallbackCpuInfo.cpp),
+variants, and every other architecture (32-bit ARM, riscv64) uses [FallbackCpuInfo.cpp](period-search/files/FallbackCpuInfo.cpp),
 a local no-SIMD stand-in for upstream's `CpuInfo*.cpp`, and the scalar sources only.
 
 **Anonymous-platform deployment.** The applications are not distributed by the BOINC project for
