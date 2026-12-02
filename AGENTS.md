@@ -105,6 +105,9 @@ patches meant to be proposed upstream to BOINC once validated on devices.
   [erp_git_version.h](binary-radio-pulsar-search/files/erp_git_version.h) (upstream generates it from
   git, absent in the release zip) and seds a `-Wformat-security` violation in `erp_utilities.cpp`.
 - Bumping any package's contents requires bumping `PKG_RELEASE` so apk sees a new version.
+  This includes binary-radio-pulsar-search when `fftw3`, `gsl` or `libxml2-static` change: it
+  links them statically, so the rebuilt binary carries the new libraries but apk will not upgrade
+  existing installs unless its own `PKG_RELEASE` moves too.
 
 ## Signing and publishing
 
