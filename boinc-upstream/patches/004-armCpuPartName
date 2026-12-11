@@ -8,7 +8,7 @@
  #include <cstring>
  #if HAVE_UNISTD_H
  #include <unistd.h>
-@@ -237,6 +238,114 @@
+@@ -237,6 +238,114 @@ bool HOST_INFO::parse_openwrt_model(
      return true;
  }
  
@@ -125,7 +125,7 @@
      vector<string> out;
 --- a/client/hostinfo_unix.cpp
 +++ b/client/hostinfo_unix.cpp
-@@ -702,6 +702,15 @@
+@@ -702,6 +702,15 @@ static void parse_cpuinfo_linux(HOST_INF
          safe_strcat(model_buf, "]");
      }
  #else
@@ -143,7 +143,7 @@
          if (strlen(implementer)>0) {
 --- a/lib/hostinfo.h
 +++ b/lib/hostinfo.h
-@@ -169,6 +169,14 @@
+@@ -169,6 +169,14 @@ public:
      static bool parse_openwrt_model(
          FILE* file, char* model, const int model_size
      );
